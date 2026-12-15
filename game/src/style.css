@@ -1,0 +1,132 @@
+/* Twin Market Mysteries — page layout and HUD styling. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #2b3a6e 0%, #141b38 55%, #0b1026 100%);
+  color: #f4ecd8;
+  overflow: hidden;
+}
+#app {
+  width: 1280px; height: 800px; margin: 0 auto;
+  display: flex; flex-direction: column; padding: 10px 18px 8px;
+}
+
+/* ---------- header ---------- */
+#topbar { display: flex; align-items: center; gap: 18px; height: 58px; }
+#brand { display: flex; align-items: center; gap: 12px; min-width: 430px; }
+#lantern-badge {
+  width: 40px; height: 46px; border-radius: 46% 46% 46% 46% / 58% 58% 42% 42%;
+  background: radial-gradient(circle at 50% 42%, #ffe9a8 0%, #ffb84d 55%, #e07b2a 100%);
+  border: 3px solid #7a3b12; position: relative;
+  box-shadow: 0 0 22px rgba(255, 180, 80, .75);
+}
+#lantern-badge::before, #lantern-badge::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  width: 18px; height: 6px; background: #7a3b12; border-radius: 3px;
+}
+#lantern-badge::before { top: -8px; }
+#lantern-badge::after { bottom: -8px; }
+#brand h1 {
+  font-family: Georgia, "Times New Roman", serif; font-size: 31px; letter-spacing: .4px;
+  color: #ffd98a; text-shadow: 0 2px 0 #6b3410, 0 4px 14px rgba(0,0,0,.5);
+}
+#tagline { font-size: 13.5px; color: #c9d2f2; margin-top: 1px; }
+
+#level-tabs { display: flex; gap: 8px; flex: 1; justify-content: center; }
+.level-tab {
+  font: inherit; cursor: pointer; border: 2px solid #46538c; border-radius: 12px;
+  background: linear-gradient(#2a3565, #1d2650); color: #dfe6ff;
+  padding: 6px 14px 5px; text-align: center; line-height: 1.15;
+}
+.level-tab b { display: block; font-size: 15px; }
+.level-tab span { font-size: 12px; color: #ffd98a; letter-spacing: 2px; }
+.level-tab.active { border-color: #ffb84d; background: linear-gradient(#5a3d16, #3d2a10); color: #fff3d6; }
+.level-tab:hover { filter: brightness(1.15); }
+
+.pill-btn, .action-btn {
+  font: inherit; cursor: pointer; border-radius: 12px; border: 2px solid #46538c;
+  background: linear-gradient(#2a3565, #1d2650); color: #e8edff; padding: 9px 16px; font-size: 15px;
+}
+.pill-btn:hover, .action-btn:hover { filter: brightness(1.18); }
+.action-btn.hint {
+  background: linear-gradient(#c97a1e, #9a5510); border-color: #ffb84d; color: #fff7e0; font-weight: bold;
+}
+.action-btn:disabled { opacity: .45; cursor: default; filter: none; }
+
+/* ---------- HUD ---------- */
+#hud {
+  display: flex; gap: 10px; align-items: stretch; margin: 4px 0 10px;
+}
+.hud-box {
+  background: rgba(18, 24, 52, .82); border: 2px solid #39477e; border-radius: 14px;
+  padding: 6px 16px 7px; display: flex; flex-direction: column; justify-content: center;
+}
+#counter-box { flex: 1.25; border-color: #c97a1e; background: rgba(58, 38, 12, .85); }
+.hud-label { font-size: 11px; letter-spacing: 2.2px; text-transform: uppercase; color: #9fb0e8; }
+#counter-box .hud-label { color: #ffcf87; }
+.hud-box strong { font-size: 21px; line-height: 1.15; color: #fff6df; }
+.hud-box span:last-child { font-size: 12.5px; color: #b9c4ec; }
+#counter { font-size: 24px; color: #ffe2a1; }
+#progress-dots { display: flex; gap: 5px; margin-top: 4px; }
+#progress-dots i {
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid #8a6a34; background: #241a08;
+}
+#progress-dots i.found {
+  background: radial-gradient(circle at 40% 35%, #fff3c4, #ffb84d 70%);
+  border-color: #ffd98a; box-shadow: 0 0 8px rgba(255, 184, 77, .8);
+}
+.hud-actions { display: flex; gap: 10px; align-items: stretch; }
+.hud-actions .action-btn { font-size: 16px; padding: 0 20px; }
+
+/* ---------- stage ---------- */
+#stage { position: relative; display: flex; align-items: flex-start; gap: 8px; }
+.panel-wrap { flex: 1; text-align: center; }
+.panel-wrap canvas {
+  width: 600px; height: 470px; display: block; margin: 0 auto;
+  border: 4px solid #c9973f; border-radius: 14px; background: #101736;
+  box-shadow: 0 14px 34px rgba(0,0,0,.55), inset 0 0 0 2px #5a3d16;
+  cursor: crosshair; outline: none;
+}
+.panel-wrap canvas:focus-visible { border-color: #ffe2a1; }
+.panel-wrap figcaption {
+  margin-top: 6px; font-size: 14px; letter-spacing: 1.6px; text-transform: uppercase; color: #c9d2f2;
+}
+#versus {
+  align-self: center; font-family: Georgia, serif; font-style: italic; font-size: 22px;
+  color: #ffd98a; background: #3d2a10; border: 2px solid #c9973f; border-radius: 50%;
+  width: 44px; height: 44px; line-height: 40px; text-align: center; flex: none; z-index: 2;
+  margin: 0 -14px; box-shadow: 0 6px 16px rgba(0,0,0,.5);
+}
+
+/* ---------- overlay ---------- */
+#overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 11, 28, .45); border-radius: 14px; z-index: 5;
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  background: linear-gradient(#2e2a55, #1c1a3d); border: 3px solid #ffb84d; border-radius: 22px;
+  padding: 30px 48px 26px; text-align: center; max-width: 560px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.65);
+}
+#overlay-stars { font-size: 52px; letter-spacing: 10px; color: #ffd24d; text-shadow: 0 3px 0 #8a5a10; }
+#overlay-stars .dim { color: #4a4470; text-shadow: none; }
+#overlay-title { font-family: Georgia, serif; font-size: 38px; color: #ffe2a1; margin: 4px 0 8px; }
+#overlay-text { font-size: 17px; color: #dfe6ff; line-height: 1.45; }
+#overlay-stats {
+  display: flex; gap: 26px; justify-content: center; margin: 18px 0 22px; font-size: 16px;
+}
+#overlay-stats b { display: block; font-size: 26px; color: #fff6df; }
+#overlay-stats span { color: #9fb0e8; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; }
+#overlay-buttons { display: flex; gap: 12px; justify-content: center; }
+#overlay-buttons .action-btn { font-size: 17px; padding: 12px 26px; }
+
+/* ---------- footer ---------- */
+#controls-bar {
+  margin-top: auto; display: flex; gap: 22px; align-items: center;
+  font-size: 13.5px; color: #aebadd; padding-top: 8px;
+}
+#controls-bar b { color: #ffe2a1; }
+#message { margin-left: auto; color: #ffd98a; font-weight: bold; font-size: 14.5px; }

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Market Mysteries — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="lantern-badge" aria-hidden="true"></div>
+      <div>
+        <h1>Twin Market Mysteries</h1>
+        <p id="tagline">Two pictures. Ten sneaky changes. Spot them all!</p>
+      </div>
+    </div>
+    <div id="level-tabs" role="tablist" aria-label="Choose a scene"></div>
+    <button id="sound-btn" class="pill-btn" type="button">Sound: on</button>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-box" id="counter-box">
+      <span class="hud-label">Differences</span>
+      <strong id="counter">Found 0/10 · 10 remain</strong>
+      <div id="progress-dots" aria-hidden="true"></div>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">Scene</span>
+      <strong id="scene-name">Night Market</strong>
+      <span id="scene-sub">Level 1 of 3</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">Time</span>
+      <strong id="timer">0:00</strong>
+      <span id="par">Par 2:30</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">Score</span>
+      <strong id="score">0</strong>
+      <span id="mistakes">Mistakes 0</span>
+    </div>
+    <div class="hud-actions">
+      <button id="hint-btn" class="action-btn hint" type="button">Hint (H) · 3 left</button>
+      <button id="restart-btn" class="action-btn" type="button">Restart (R)</button>
+    </div>
+  </section>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <canvas id="panel-left" width="600" height="470" tabindex="0"
+        aria-label="Left picture. Click a difference, or move the ring with WASD and press Enter."></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-wrap">
+      <canvas id="panel-right" width="600" height="470" tabindex="0"
+        aria-label="Right picture. Click a difference, or move the ring with WASD and press Enter."></canvas>
+      <figcaption>The twin — 10 changes hide here</figcaption>
+    </figure>
+
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <h2 id="overlay-title">Scene solved!</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-stats"></div>
+        <div id="overlay-buttons">
+          <button id="overlay-next" class="action-btn hint" type="button">Next scene</button>
+          <button id="overlay-replay" class="action-btn" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="controls-bar">
+    <span><b>Click</b> either picture to mark a change</span>
+    <span><b>WASD / arrows</b> move the ring</span>
+    <span><b>Enter</b> mark · <b>Tab</b> switch picture</span>
+    <span><b>H</b> hint · <b>R</b> restart</span>
+    <span id="message" role="status">Find all 10 differences in the Night Market.</span>
+  </footer>
+</div>
+
+<script src="src/art-helpers.js"></script>
+<script src="src/scene-market.js"></script>
+<script src="src/scene-harbor.js"></script>
+<script src="src/scene-teahouse.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
